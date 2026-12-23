@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: ai-orchestra
+    runtime: node
+    plan: free
+    rootDir: ai-orchestra-app
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: NODE_VERSION
+        value: 22.13.0

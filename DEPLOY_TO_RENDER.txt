@@ -1,0 +1,18 @@
+# AI Orchestra — free Render deployment package
+
+This package is prepared for a public demo deployment on Render. It includes the branded AI Orchestra app and Turbo AI link/card from the supplied ZIP.
+
+## Deploy steps (free demo)
+
+1. Have a parent/guardian help create and manage the GitHub and Render accounts if needed.
+2. Create a **private** GitHub repository named `ai-orchestra` and upload the contents of this ZIP (keep the `ai-orchestra-app` folder and `render.yaml` at the repository root).
+3. In Render, choose **New → Blueprint**, connect that repository, and follow the prompts. Render reads `render.yaml` and creates the free web service.
+4. When the deployment finishes, copy the `https://...onrender.com` address shown on the Render service page and share it.
+
+## Important demo limitations
+
+- This is a free demo deployment, not production-ready hosting. The free service may sleep after 15 minutes without traffic and can take about a minute to wake.
+- The app currently stores accounts in a local SQLite file. Render's free service has an ephemeral filesystem, so accounts/sessions may be lost after a restart, sleep, or redeploy. Do not use real or sensitive passwords; use a unique test password.
+- Email verification, password reset, durable database storage, privacy/retention controls, monitoring and a full security review are not included. Do not invite people to store sensitive information.
+- Live in-app Gemini responses require a server-side `GEMINI_API_KEY` environment variable. Do not put API keys in frontend files or commit them to GitHub. The rest of the dashboard can run without it.
+- A free Render web service is suitable for trying the app with friends, not for a dependable public launch.

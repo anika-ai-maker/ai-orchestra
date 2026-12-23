@@ -1,0 +1,8 @@
+{
+  "name": "ai-orchestra",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI Orchestra AI tools directory with real local authentication",
+  "scripts": { "start": "node server.js", "dev": "node --watch server.js" },
+  "engines": { "node": ">=22.13.0" }
+}

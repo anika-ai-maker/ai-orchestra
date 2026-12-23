@@ -1,0 +1,223 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f3ff"><link rel="icon" type="image/png" href="/assets/favicon.png"><title>AI Orchestra — Sign in</title><style>
+:root{color-scheme:dark;--bg:#f5f3ff;--panel:#ffffff;--line:#e5e0f5;--muted:#6d7188;--text:#24213b;--purple:#9b83e6;--blue:#75bce8;--mint:#72cbb2}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 8%,#e7ddff 0,transparent 38%),radial-gradient(ellipse at 88% 82%,#d9f0ff 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+button,input{font:inherit}
+.login-screen{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(360px,.9fr);max-width:1440px;margin:auto;padding:34px;gap:5vw;align-items:center}
+.brand{display:flex;align-items:center;gap:2px;font-size:16px;font-weight:900;letter-spacing:.17em}.brand span{color:var(--purple)}
+.brand-mark{display:inline-grid;place-items:center;width:34px;height:34px;margin-right:10px;border:1px solid #d9cef8;border-radius:11px;background:linear-gradient(145deg,#eee7ff,#e2f2ff);color:#8068c8;font-size:18px;vertical-align:middle}
+.story{padding:4vh 2vw 4vh 4vw}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid #ded5f8;border-radius:99px;background:#fff;color:#8068c8;font-size:11px;font-weight:750;letter-spacing:.14em;text-transform:uppercase}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 13px var(--mint)}
+.story h1{max-width:690px;margin:27px 0 18px;font-size:clamp(48px,6.5vw,88px);line-height:.99;letter-spacing:-.065em}
+.gradient{background:linear-gradient(100deg,#fff 5%,#c6adff 53%,#83d7ff);background-clip:text;-webkit-background-clip:text;color:transparent}
+.story>p{max-width:530px;color:var(--muted);font-size:17px;line-height:1.8}
+.features{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.feature{display:flex;align-items:center;gap:9px;padding:11px 14px;border:1px solid #e8e3f5;border-radius:13px;background:#ffffffc9;color:#55516d;font-size:13px}
+.feature b{color:#c7b4ff;font-size:16px}
+.visual{position:relative;max-width:510px;margin:42px 0 0 5px;aspect-ratio:1.5}
+.business-visual{display:flex;align-items:center;justify-content:center}
+.workspace-window{width:84%;overflow:hidden;border:1px solid #ded8ef;border-radius:17px;background:#fff;box-shadow:0 24px 65px #8273b52b;transform:rotate(-3deg)}
+.window-top{height:29px;display:flex;align-items:center;gap:5px;padding:0 11px;background:#f4f1fb;border-bottom:1px solid #eee9f6}
+.window-top>span{width:6px;height:6px;border-radius:50%;background:#c9bde8}
+.window-top b{margin-left:auto;color:#89839e;font-size:7px;letter-spacing:.15em}
+.workspace-content{display:flex;min-height:175px}
+.workspace-sidebar{width:35px;padding:15px 10px;background:#faf9fd;border-right:1px solid #f0edf7;display:flex;flex-direction:column;gap:13px}
+.workspace-sidebar i{height:7px;border-radius:3px;background:#ded6f3}
+.workspace-sidebar i:first-child{background:#9d88df}
+.workspace-main{flex:1;padding:13px 14px}
+.workspace-heading{display:flex;justify-content:space-between;align-items:center;color:#38334f;font-size:10px;font-weight:750}
+.workspace-heading em{font-style:normal;color:#7e68c6;background:#f0ebff;border-radius:5px;padding:4px 6px;font-size:7px}
+.metric-row{display:flex;gap:8px;margin-top:10px}
+.metric{flex:1;padding:8px;border:1px solid #eeeaf6;border-radius:8px;background:#fdfcff}
+.metric small,.metric span{display:block;color:#9691a8;font-size:6px;letter-spacing:.05em}
+.metric strong{display:block;margin:3px 0;color:#4c426c;font-size:17px}
+.metric span{color:#6caa98}
+.chart-card{margin-top:9px;padding:8px;border:1px solid #eeeaf6;border-radius:8px}
+.chart-title{display:flex;justify-content:space-between;color:#716b86;font-size:7px}
+.chart-bars{height:40px;display:flex;align-items:end;gap:6px;margin-top:5px}
+.chart-bars i{flex:1;border-radius:3px 3px 0 0;background:linear-gradient(#b6a4ed,#d9d0f5)}
+.chart-bars i:nth-child(1){height:35%}.chart-bars i:nth-child(2){height:52%}.chart-bars i:nth-child(3){height:43%}.chart-bars i:nth-child(4){height:70%}.chart-bars i:nth-child(5){height:60%}.chart-bars i:nth-child(6){height:85%}.chart-bars i:nth-child(7){height:73%}.chart-bars i:nth-child(8){height:100%}
+.float-chip{position:absolute;display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #e7e1f3;border-radius:11px;background:#fff;box-shadow:0 10px 30px #8273b526}
+.float-chip>span{display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:#f0ebff;color:#866fc9}
+.float-chip b,.float-chip small{display:block}.float-chip b{font-size:9px;color:#514a69}.float-chip small{font-size:7px;color:#9690a7}
+.chip-left{left:0;top:12%}.chip-right{right:0;bottom:8%}
+.login-card{width:100%;max-width:460px;justify-self:center;padding:34px;border:1px solid #e5def4;border-radius:27px;background:linear-gradient(150deg,#ffffffed,#f8f6ffef);box-shadow:0 28px 90px #9e91c52b;backdrop-filter:blur(18px)}
+.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}
+.card-top .brand{font-size:12px}.secure{color:#85839c;font-size:11px}
+.login-card h2{margin:0 0 7px;font-size:29px;letter-spacing:-.04em}
+.sub{margin:0 0 27px;color:var(--muted);font-size:13px}
+label{display:block;margin:17px 0 8px;color:#4d4967;font-size:12px;font-weight:650}
+.field{position:relative}
+input{width:100%;height:51px;padding:0 15px;border:1px solid #e1dced;border-radius:12px;outline:none;background:#fff;color:#292541;transition:.2s}
+input::placeholder{color:#a3a0b4}
+input:focus{border-color:#a78bfa;box-shadow:0 0 0 3px #a78bfa20}
+.password-toggle{position:absolute;right:12px;top:50%;transform:translateY(-50%);border:0;background:none;color:#77738e;cursor:pointer;font-size:12px}
+.primary{width:100%;height:52px;margin-top:24px;border:0;border-radius:13px;background:linear-gradient(100deg,#9b7af5,#5a9df2);color:white;font-weight:800;cursor:pointer;box-shadow:0 10px 28px #7862df40;transition:transform .2s,filter .2s}
+.primary:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.divider{display:flex;align-items:center;gap:13px;margin:21px 0;color:#8b879f;font-size:11px}
+.divider:before,.divider:after{content:"";height:1px;flex:1;background:#303550}
+.guest{width:100%;height:48px;border:1px solid #ded8ec;border-radius:12px;background:#f5f2fc;color:#4b4665;font-weight:700;cursor:pointer}
+.guest:hover{background:#eee9fa}
+.terms{margin:22px 0 0;color:#858ca7;font-size:10px;line-height:1.7;text-align:center}
+.message{min-height:18px;margin-top:10px;color:#ffb5c1;font-size:12px}
+#dashboard{display:none}
+body.entered .login-screen{display:none}
+body.entered #dashboard{display:block}
+.wrap{max-width:1120px;margin:auto;padding:34px 22px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.top .brand{font-size:14px}
+.free{border:1px solid #bde8d9;color:#31876e;background:#e8faf3;padding:7px 12px;border-radius:99px;font-size:12px}
+.hero{padding:62px 0 36px;max-width:760px}
+.eyebrow{color:#8068c8;text-transform:uppercase;letter-spacing:.18em;font-size:11px;font-weight:700}
+.hero h1{font-size:clamp(40px,7vw,68px);line-height:1.02;margin:13px 0;background:linear-gradient(90deg,#fff,#b9a5ff 55%,#76caff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:17px;max-width:650px}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;margin:24px 0 14px;gap:12px}
+.sectionhead h2{font-size:19px;margin:0}.sectionhead small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:linear-gradient(145deg,#ffffff,#faf8ff);border:1px solid var(--line);border-radius:18px;padding:20px;min-height:190px;display:flex;flex-direction:column;transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:#b8a6ed}
+.icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:20px;background:#f0ebff;margin-bottom:14px}
+.card h3{margin:0 0 5px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card a{margin-top:auto;padding-top:17px;color:#8068c8;text-decoration:none;font-weight:700}.card a:hover{color:white}
+.note{margin-top:22px;padding:16px 18px;border:1px solid #34314e;background:#fff;border-radius:14px;color:var(--muted);font-size:13px}
+.note strong{color:#fff}.footer{color:#9290a5;font-size:12px;margin-top:28px}
+.logout{border:1px solid #e0daed;border-radius:10px;background:#fff;color:#514c69;padding:8px 12px;cursor:pointer}
+
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;margin-bottom:25px;border:1px solid #e8e2f4;border-radius:13px;background:#f5f2fb}
+.auth-tab{height:38px;border:0;border-radius:9px;background:transparent;color:#827d98;font-size:12px;font-weight:750;cursor:pointer}
+.auth-tab.active{background:#fff;color:#6652a6;box-shadow:0 2px 9px #8173a51a}
+#signinPanel h2,#signupPanel h2{margin:0 0 7px;font-size:29px;letter-spacing:-.04em}
+#signinPanel .sub,#signupPanel .sub{margin:0 0 23px;color:var(--muted);font-size:13px}
+[hidden]{display:none!important}
+
+/* Dashboard-only contrast boost: login screen keeps its soft pastel look. */
+body.entered{
+  background:radial-gradient(ellipse at 10% 0%,#ddd3f7 0,transparent 38%),
+             radial-gradient(ellipse at 92% 90%,#cce5f3 0,transparent 38%),
+             #e9e7f2;
+}
+body.entered .wrap{color:#29263f}
+body.entered .top .brand{color:#38324f}
+body.entered .free{border-color:#9bcfbd;color:#28765f;background:#d9f1e8}
+body.entered .hero .eyebrow{color:#7057b2}
+body.entered .hero h1{
+  background:linear-gradient(90deg,#332b50,#6953a5 55%,#397ca7);
+  -webkit-background-clip:text;background-clip:text;color:transparent
+}
+body.entered .hero p{color:#5f5c75}
+body.entered .sectionhead h2{color:#302c47}
+body.entered .sectionhead small{color:#6f6b83}
+body.entered .card{
+  background:linear-gradient(145deg,#f5f2fc,#e9eaf5);
+  border-color:#d1cce2;
+  box-shadow:0 8px 24px #51456d12
+}
+body.entered .card:hover{
+  border-color:#a99ad4;
+  box-shadow:0 14px 30px #51456d20
+}
+body.entered .card .icon{background:#e1daf5;color:#5e4b9c}
+body.entered .card h3{color:#302c47}
+body.entered .card p{color:#66627a}
+body.entered .card a{color:#6650a7}
+body.entered .card a:hover{color:#3f3470}
+body.entered .note{
+  border-color:#d0c9e2;
+  background:#e2dfed;
+  color:#5e5a73
+}
+body.entered .note strong{color:#302c47}
+body.entered .footer{color:#77738a}
+body.entered .logout{
+  border-color:#c9c2dc;
+  background:#f3f0fa;
+  color:#48415f
+}
+body.entered .logout:hover{background:#e5def5}
+
+@media(max-width:900px){.login-screen{grid-template-columns:1fr;gap:28px;padding:24px}.story{padding:25px 2vw 0}.story h1{font-size:clamp(48px,10vw,72px)}.visual{max-width:420px;margin:25px auto 0;aspect-ratio:1.8}.login-card{grid-row:1;max-width:500px}.story{grid-row:2}}
+@media(max-width:560px){.workspace-window{width:88%}.workspace-content{min-height:150px}.float-chip{padding:7px 8px}.chip-left{left:-3px}.chip-right{right:-3px}.login-screen{padding:16px}.login-card{padding:26px 22px;border-radius:22px}.story{padding:12px 8px}.story h1{font-size:49px}.story>p{font-size:15px}.visual{max-width:330px}.wrap{padding:24px 16px}.hero{padding:48px 0 26px}.top{align-items:flex-start}.sectionhead{align-items:flex-start;flex-direction:column}}
+
+.brand-logo{width:58px;height:58px;object-fit:cover;vertical-align:middle;margin-right:12px;border-radius:17px;background:linear-gradient(145deg,#f0e8ff,#e4f4ff);padding:3px;box-shadow:0 8px 24px #8068c833;border:1px solid #e2d8fb}
+.compact-logo{width:40px;height:40px;margin-right:8px;box-shadow:0 4px 14px #8068c82b}
+</style></head><body><section class="login-screen" id="loginScreen">
+  <div class="story">
+    <div class="brand"><img class="brand-logo" src="/assets/ai-orchestra-logo.png" alt="AI Orchestra logo">AI <span>ORCHESTRA</span></div>
+    <div style="margin-top:58px"><span class="pill"><i></i> YOUR AI TOOLKIT, IN ONE PLACE</span></div>
+    <h1>One space.<br><span class="gradient">Endless ideas.</span></h1>
+    <p>Meet your personal launchpad for AI. Explore helpful assistants, discover creative tools, and bring your next big idea to life — all from one beautifully simple workspace.</p>
+    <div class="features">
+      <div class="feature"><b>✧</b> Multiple AI assistants</div>
+      <div class="feature"><b>⌁</b> Curated free resources</div>
+      <div class="feature"><b>↗</b> Quick access</div>
+    </div>
+    <div class="visual business-visual" aria-hidden="true">
+      <div class="workspace-window">
+        <div class="window-top"><span></span><span></span><span></span><b>AI WORKSPACE</b></div>
+        <div class="workspace-content">
+          <div class="workspace-sidebar"><i></i><i></i><i></i><i></i></div>
+          <div class="workspace-main">
+            <div class="workspace-heading"><span>Business overview</span><em>AI powered</em></div>
+            <div class="metric-row">
+              <div class="metric"><small>PRODUCTIVITY</small><strong>+38%</strong><span>↗ this month</span></div>
+              <div class="metric"><small>INSIGHTS</small><strong>1.2k</strong><span>✦ generated</span></div>
+            </div>
+            <div class="chart-card"><div class="chart-title">Performance insights <b>•••</b></div><div class="chart-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="float-chip chip-left"><span>✦</span><div><b>AI insights</b><small>Ideas into action</small></div></div>
+      <div class="float-chip chip-right"><span>↗</span><div><b>Smart workflow</b><small>Work made simpler</small></div></div>
+    </div>
+  </div>
+  <section class="login-card" aria-label="AI Orchestra access">
+    <div class="card-top"><div class="brand"><img class="brand-logo compact-logo" src="/assets/ai-orchestra-logo.png" alt=""> AI ORCHESTRA</div><div class="secure">✧ Free workspace</div></div>
+    <div class="auth-tabs" role="tablist" aria-label="Account access">
+      <button class="auth-tab active" type="button" id="signinTab" role="tab" aria-selected="true">Log in</button>
+      <button class="auth-tab" type="button" id="signupTab" role="tab" aria-selected="false">Sign up</button>
+    </div>
+    <div id="signinPanel">
+      <h2>Welcome back</h2>
+      <p class="sub">Log in to continue to your AI workspace.</p>
+      <form id="loginForm">
+        <label for="email">Email address</label>
+        <input id="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+        <label for="password">Password</label>
+        <div class="field"><input id="password" type="password" placeholder="Enter your password" autocomplete="current-password" required minlength="10"><button class="password-toggle" type="button" id="togglePassword">Show</button></div>
+        <div class="message" id="message" role="status"></div>
+        <button class="primary" type="submit">Log in <span aria-hidden="true">→</span></button>
+      </form>
+    </div>
+    <div id="signupPanel" hidden>
+      <h2>Create your free account</h2>
+      <p class="sub">One quick step to start exploring AI tools.</p>
+      <form id="signupForm">
+        <label for="newName">Your name</label>
+        <input id="newName" type="text" placeholder="Enter your name" autocomplete="name" required>
+        <label for="newEmail">Email address</label>
+        <input id="newEmail" type="email" placeholder="you@example.com" autocomplete="email" required>
+        <label for="newPassword">Create password</label>
+        <div class="field"><input id="newPassword" type="password" placeholder="At least 10 characters" autocomplete="new-password" required minlength="10"><button class="password-toggle" type="button" id="toggleNewPassword">Show</button></div>
+        <div class="message" id="signupMessage" role="status"></div>
+        <button class="primary" type="submit">Create free account <span aria-hidden="true">→</span></button>
+      </form>
+    </div>
+    <p class="terms">Free access to your AI tools directory. Your account is protected with a password hash and a secure login session.</p>
+  </section>
+</section>
+<script>
+const signinTab=document.getElementById('signinTab');
+const signupTab=document.getElementById('signupTab');
+const signinPanel=document.getElementById('signinPanel');
+const signupPanel=document.getElementById('signupPanel');
+function showPanel(panel){const signup=panel==='signup';signinPanel.hidden=signup;signupPanel.hidden=!signup;signinTab.classList.toggle('active',!signup);signupTab.classList.toggle('active',signup);signinTab.setAttribute('aria-selected',String(!signup));signupTab.setAttribute('aria-selected',String(signup));}
+signinTab.addEventListener('click',()=>showPanel('signin'));
+signupTab.addEventListener('click',()=>showPanel('signup'));
+function attachPasswordToggle(inputId,buttonId){document.getElementById(buttonId).addEventListener('click',()=>{const field=document.getElementById(inputId);const showing=field.type==='text';field.type=showing?'password':'text';document.getElementById(buttonId).textContent=showing?'Show':'Hide';});}
+attachPasswordToggle('password','togglePassword');attachPasswordToggle('newPassword','toggleNewPassword');
+async function submitAuth(url,payload,messageId,button){const message=document.getElementById(messageId);message.textContent='';button.disabled=true;button.textContent='Please wait…';try{const response=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const data=await response.json();if(!response.ok)throw new Error(data.error||'Something went wrong.');window.location.href='/dashboard';}catch(error){message.textContent=error.message;button.disabled=false;button.textContent=url.endsWith('signup')?'Create free account →':'Log in →';}}
+document.getElementById('loginForm').addEventListener('submit',event=>{event.preventDefault();const form=event.currentTarget;if(!form.reportValidity())return;submitAuth('/api/login',{email:document.getElementById('email').value,password:document.getElementById('password').value},'message',form.querySelector('button[type="submit"]'));});
+document.getElementById('signupForm').addEventListener('submit',event=>{event.preventDefault();const form=event.currentTarget;if(!form.reportValidity())return;submitAuth('/api/signup',{name:document.getElementById('newName').value,email:document.getElementById('newEmail').value,password:document.getElementById('newPassword').value},'signupMessage',form.querySelector('button[type="submit"]'));});
+(async()=>{try{const response=await fetch('/api/me');if(response.ok)window.location.replace('/dashboard');}catch(_){}})();
+</script></body></html>
