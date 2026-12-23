@@ -78,7 +78,9 @@ function validOrigin(req) {
 }
 
 const server=http.createServer(async(req,res)=>{
+  try {
   const url=new URL(req.url,'http://localhost');
+  if(req.method==='GET' && url.pathname==='/api/health') return json(res,200,{ok:true,database:'connected'});
   if(req.method==='POST' && ['/api/chat','/api/assistant'].includes(url.pathname)) {
     if(!validOrigin(req)) return json(res,403,{error:'Request origin could not be verified.'});
     const user=currentUser(req); if(!user) return json(res,401,{error:'Please sign in again.'});
@@ -149,6 +151,14 @@ const server=http.createServer(async(req,res)=>{
     return serveFile(res,requested);
   }
   return send(res,404,'Not found');
+  } catch(error) {
+    console.error('Unhandled request error:', error);
+    if(!res.headersSent) {
+      if(new URL(req.url,'http://localhost').pathname.startsWith('/api/')) return json(res,500,{error:'The server encountered an unexpected error. Please try again.'});
+      return send(res,500,'The server encountered an unexpected error.');
+    }
+    res.end();
+  }
 });
 function serveFile(res,file) {
   fs.readFile(file,(err,data)=>{
