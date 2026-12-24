@@ -77,6 +77,33 @@ function validOrigin(req) {
   try { return new URL(origin).host===req.headers.host; } catch { return false; }
 }
 
+
+function localAssistantReply(prompt, history = []) {
+  const text = String(prompt || '').trim();
+  const q = text.toLowerCase();
+  const previous = Array.isArray(history) ? history.filter(m => m && typeof m.text === 'string').slice(-4) : [];
+  const context = previous.length ? '\n\nI can also use the recent messages shown in this chat, but this built-in mode does not run a large language model.' : '';
+  if (/^(hi|hello|hey|good morning|good evening)[!. ]*$/i.test(text)) {
+    return 'Hello! Welcome to AI Orchestra. I can guide you with study planning, programming concepts, project planning, interview preparation, and writing workflows. What are you working on today?' + context;
+  }
+  if (/\b(study|exam|revise|revision|learn|understand|notes|flashcards|timetable)\b/.test(q)) {
+    return 'Let’s make this manageable.\n\n1. Write down the exact topic or syllabus section.\n2. Split it into small concepts and study one at a time.\n3. After each concept, explain it in your own words and check your notes.\n4. Practise a few questions, then review only the mistakes.\n5. Finish with a short summary of key definitions and formulas.\n\nIf you share the subject and topic, I can help organise a focused plan.' + context;
+  }
+  if (/\b(debug|error|bug|not working|exception|stack trace|code|program|javascript|python|java|react|node|sql)\b/.test(q)) {
+    return 'I can help you troubleshoot this.\n\nPlease include: (1) the relevant code, (2) the exact error message, (3) what you expected to happen, and (4) what happened instead. Remove passwords, API keys, tokens, and personal data before sharing.\n\nA good first check is to reproduce the issue, read the first useful error in the console or server logs, and test one change at a time.' + context;
+  }
+  if (/\b(project|final year|prototype|architecture|database|frontend|backend|api|deployment|render)\b/.test(q)) {
+    return 'A practical project workflow is:\n\n1. Define the user problem and the smallest working feature.\n2. Sketch the screens and the data each screen needs.\n3. Build and test the backend endpoint first.\n4. Connect the frontend and handle loading, empty, and error states.\n5. Test signup/login, refreshes, and deployment—not just the happy path.\n6. Document what is implemented versus what is still a planned feature.\n\nShare the feature or error you are working on and I can help break it into concrete steps.' + context;
+  }
+  if (/\b(interview|placement|resume|aptitude|career|job|hr round)\b/.test(q)) {
+    return 'For placement preparation, use this sequence:\n\n1. Prepare a 60–90 second introduction based only on work you can explain.\n2. Revise core concepts relevant to the role.\n3. Practise explaining one project: problem, your contribution, stack, flow, challenges, and limitations.\n4. Solve a small set of role-relevant coding or aptitude questions.\n5. Prepare concise examples of teamwork, learning, and problem-solving.\n\nTell me the role and topic, and I can help structure your preparation.' + context;
+  }
+  if (/\b(research|paper| ieee|citation|source|presentation|slides|write|draft|grammar)\b/.test(q)) {
+    return 'Here is a reliable starting workflow:\n\n1. Define the question and the intended audience.\n2. Create a short outline before drafting.\n3. Support factual claims with primary or trustworthy sources.\n4. Separate your own analysis from sourced information.\n5. Check citations, originality, and formatting before submitting.\n\nShare your topic or draft and I can help organise the next steps.' + context;
+  }
+  return 'Thanks for your message. AI Orchestra is currently running in built-in guide mode, so it can provide structured workflows for study, coding, projects, placements, and writing, but it is not connected to a generative AI model and cannot answer every open-ended question.\n\nTell me which of those areas your request belongs to, or add a little more detail so I can point you to a useful next step.' + context;
+}
+
 const server=http.createServer(async(req,res)=>{
   try {
   const url=new URL(req.url,'http://localhost');
@@ -85,24 +112,13 @@ const server=http.createServer(async(req,res)=>{
     if(!validOrigin(req)) return json(res,403,{error:'Request origin could not be verified.'});
     const user=currentUser(req); if(!user) return json(res,401,{error:'Please sign in again.'});
     let body; try { body=await readJson(req); } catch(e) { return json(res,400,{error:e.message}); }
-    const now=Date.now(), recent=(aiRequestTimes.get(user.id)||[]).filter(t=>now-t<60_000);
-    if(recent.length>=12) return json(res,429,{error:'You have reached the short-term AI usage limit. Please wait a minute and try again.'});
-    recent.push(now); aiRequestTimes.set(user.id,recent);
-    const apiKey=process.env.GEMINI_API_KEY;
-    if(!apiKey) return json(res,503,{error:'Gemini is not connected yet. Add GEMINI_API_KEY to the app environment to enable live AI responses. Your message has not been sent.'});
-    const messages=Array.isArray(body.messages)?body.messages.slice(-12):[];
     const prompt=String(body.message||'').trim();
     if(!prompt || prompt.length>8000) return json(res,400,{error:'Enter a message under 8,000 characters.'});
-    const contents=messages.filter(m=>m && ['user','model'].includes(m.role) && typeof m.text==='string').map(m=>({role:m.role,parts:[{text:m.text.slice(0,8000)}]}));
-    if(!contents.length || contents[contents.length-1].role!=='user' || contents[contents.length-1].parts[0].text!==prompt) contents.push({role:'user',parts:[{text:prompt}]});
-    try {
-      const response=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},body:JSON.stringify({systemInstruction:{parts:[{text:'You are AI Orchestra, a helpful, clear and safe personal AI assistant. Be honest about uncertainty. Do not claim to perform actions you cannot perform.'}]},contents,generationConfig:{temperature:0.7,maxOutputTokens:1800}}),signal:AbortSignal.timeout(45000)});
-      const data=await response.json();
-      if(!response.ok) { console.error('Gemini API error:',response.status,data?.error?.message||''); return json(res,response.status===429?429:502,{error:response.status===429?'The AI provider is busy. Please try again shortly.':'The AI provider could not complete this request. Check the API key and provider settings.'}); }
-      const answer=(data.candidates||[]).flatMap(c=>c.content?.parts||[]).map(p=>p.text||'').join('').trim();
-      if(!answer) return json(res,502,{error:'The AI provider returned an empty response. Please try again.'});
-      return json(res,200,{answer,provider:'Google Gemini'});
-    } catch(e) { console.error('Gemini request failed:',e.message); return json(res,502,{error:'Could not reach the AI provider. Check your internet connection and try again.'}); }
+    const now=Date.now(), recent=(aiRequestTimes.get(user.id)||[]).filter(t=>now-t<60_000);
+    if(recent.length>=30) return json(res,429,{error:'You have reached the short-term usage limit. Please wait a minute and try again.'});
+    recent.push(now); aiRequestTimes.set(user.id,recent);
+    const messages=Array.isArray(body.messages)?body.messages.slice(-12):[];
+    return json(res,200,{answer:localAssistantReply(prompt,messages),provider:'AI Orchestra built-in guide',mode:'local'});
   }
   if(req.method==='GET' && url.pathname==='/api/me') {
     const user=currentUser(req); return user ? json(res,200,{user}) : json(res,401,{error:'Not signed in.'});
