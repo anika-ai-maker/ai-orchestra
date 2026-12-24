@@ -118,6 +118,48 @@ const server=http.createServer(async(req,res)=>{
     if(recent.length>=30) return json(res,429,{error:'You have reached the short-term usage limit. Please wait a minute and try again.'});
     recent.push(now); aiRequestTimes.set(user.id,recent);
     const messages=Array.isArray(body.messages)?body.messages.slice(-12):[];
+    if (url.pathname === '/api/chat') {
+      const apiKey=process.env.GEMINI_API_KEY;
+      if (!apiKey) return json(res,503,{error:'Gemini is not configured yet. Add GEMINI_API_KEY to the AI Orchestra web service environment and redeploy.'});
+      const contents=[];
+      for (const item of messages) {
+        if (!item || !['user','model'].includes(item.role) || typeof item.text!=='string') continue;
+        const text=item.text.trim().slice(0,8000);
+        if (!text) continue;
+        contents.push({role:item.role,parts:[{text}]});
+      }
+      const last=contents[contents.length-1];
+      if (!last || last.role!=='user' || last.parts[0].text!==prompt) {
+        contents.push({role:'user',parts:[{text:prompt}]});
+      }
+      while (contents.length>12) contents.shift();
+      try {
+        const model=process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+        const endpoint='https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent';
+        const aiResponse=await fetch(endpoint+'?key='+encodeURIComponent(apiKey),{
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({
+            systemInstruction:{parts:[{text:'You are the AI assistant inside AI Orchestra. Be helpful, accurate, clear and friendly. Explain concepts at the level the user requests, answer follow-up questions using conversation context, and use concise formatting when appropriate. If uncertain, say so. Never claim to have performed actions you have not performed.'}]},
+            contents,
+            generationConfig:{temperature:0.7,maxOutputTokens:2048}
+          }),
+          signal:AbortSignal.timeout(45000)
+        });
+        const result=await aiResponse.json().catch(()=>({}));
+        if (!aiResponse.ok) {
+          console.error('Gemini API error:',aiResponse.status,JSON.stringify(result).slice(0,1200));
+          const message=result.error && result.error.message ? result.error.message : 'The AI provider could not complete the request.';
+          return json(res,502,{error:'Gemini error: '+message});
+        }
+        const answer=(result.candidates?.[0]?.content?.parts||[]).map(part=>part.text||'').join('').trim();
+        if (!answer) return json(res,502,{error:'Gemini returned an empty response. Please try again.'});
+        return json(res,200,{answer,provider:'Gemini',mode:'live'});
+      } catch(error) {
+        console.error('Gemini request failed:',error.name,error.message);
+        return json(res,502,{error:error.name==='TimeoutError'?'Gemini took too long to respond. Please try again.':'Could not reach Gemini. Check the service connection and try again.'});
+      }
+    }
     return json(res,200,{answer:localAssistantReply(prompt,messages),provider:'AI Orchestra built-in guide',mode:'local'});
   }
   if(req.method==='GET' && url.pathname==='/api/me') {
