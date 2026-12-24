@@ -56,7 +56,7 @@
 <div class="footer">AI ORCHESTRA · One workspace · many AI tools · Independent product</div>
 </section></div></main>
 <script>
-const providerUrls={};
+const providerUrls={'ChatGPT':'https://chatgpt.com/','Google Gemini':'https://gemini.google.com/','Claude':'https://claude.ai/','Microsoft Copilot':'https://copilot.microsoft.com/','Perplexity':'https://www.perplexity.ai/','DeepSeek':'https://chat.deepseek.com/','Turbo AI':'https://www.turbo.ai/'};
 (async()=>{try{const r=await fetch('/api/me');if(!r.ok){location.replace('/');return;}const d=await r.json();document.getElementById('welcomeUser').textContent='Welcome, '+d.user.name;}catch(_){location.replace('/');}})();
 document.getElementById('logoutButton').addEventListener('click',async()=>{try{await fetch('/api/logout',{method:'POST'});}finally{location.replace('/');}});
 const navButtons=[...document.querySelectorAll('.nav-btn')];function showView(name){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));navButtons.forEach(b=>b.classList.toggle('active',b.dataset.view===name));if(name==='favorites')renderFavorites();}navButtons.forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
